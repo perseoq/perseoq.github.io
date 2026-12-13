@@ -1,3 +1,9 @@
+---
+title: Crear archivos ejecutables con pyinstaller
+date: 2021-11-07
+author: Rodrigo Quintanar
+---
+
 # Crear archivos ejecutables con pyinstaller
 
 flags:

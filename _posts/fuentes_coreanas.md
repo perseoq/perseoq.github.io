@@ -1,3 +1,10 @@
+---
+title: Configurar app de flask en Apache2 con gunicorn en Ubuntu
+date: 2020-06-14
+author: Rodrigo Quintanar
+---
+
+
 # Instalar fuentes coreanas (tipo de letra)
 
 

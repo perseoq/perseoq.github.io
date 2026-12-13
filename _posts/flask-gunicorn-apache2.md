@@ -1,3 +1,9 @@
+---
+title: Configurar app de flask en Apache2 con gunicorn en Ubuntu
+date: 2020-05-04
+author: Rodrigo Quintanar
+---
+
 # Configurar app de flask en Apache2 con gunicorn en Ubuntu
 
 Prerequisitos:

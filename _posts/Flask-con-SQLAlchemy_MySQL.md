@@ -1,3 +1,10 @@
+---
+title: Flask con SQLAlchemy (MySQL)
+date: 2020-05-01
+author: Rodrigo Quintanar
+---
+
+
 # Flask con SQLAlchemy (MySQL)
 
 ## Flask básico
