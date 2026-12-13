@@ -1,4 +1,4 @@
-name: Deploy Jekyll site to GitHub Pages
+name: Build and deploy Jekyll (fixes)
 
 on:
   push:
@@ -10,6 +10,7 @@ permissions:
   pages: write
   id-token: write
 
+# Un solo despliegue a la vez en el entorno de GitHub Pages
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -18,14 +19,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: ruby/setup-ruby@v1
+      - name: Setup Ruby
+        # Ruby 4.0 es la versión con la que está generado el Gemfile.lock
+        # (Bundler 4.0.24 y sass-embedded 1.108 exigen Ruby >= 3.2)
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"
-          bundler-cache: true
+          bundler-cache: true # ejecuta bundle install e instala las gems
 
-      - id: pages
+      - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Build with Jekyll
@@ -37,7 +43,8 @@ jobs:
             "${{ steps.pages.outputs.base_path }}" > _config.pages.yml
           bundle exec jekyll build --config _config.yml,_config.pages.yml
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
@@ -48,5 +55,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
